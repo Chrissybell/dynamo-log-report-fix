@@ -1,0 +1,18 @@
+Skipping image OS validation for hb__log-report: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\enwechr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+  File "C:\Users\enwechr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 657, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\enwechr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 642, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\enwechr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 56, in download_file
+    await self._env._run_docker_compose_command(
+  File "C:\Users\enwechr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 432, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__2pgrh83 --project-directory C:\Users\enwechr\OneDrive - Ericsson\Desktop\kiro_PA\project_Dynamo\assesment_task\log-report\environment -f C:\Users\enwechr\AppData\Local\Temp\tmp0y07ueay\log-report__2PGRh83-docker-compose-resources.json -f C:\Users\enwechr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\enwechr\AppData\Local\Temp\tmplf_jznh5\docker-compose-mounts.json cp main:/app/report.json jobs\2026-06-18__14-49-54\log-report__2PGRh83\artifacts\app\report.json. Return code: 1. Stdout:  log-report__2pgrh83-main-1 Copying log-report__2pgrh83-main-1:/app/report.json to jobs\2026-06-18__14-49-54\log-report__2PGRh83\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container f92d25bbec7d00ada1145567206797037c6f58f3b3a3a2a0d5c7317f16af84aa
+. Stderr: None. 
+Skipping image OS validation for hb__log-report: docker inspect returned 1

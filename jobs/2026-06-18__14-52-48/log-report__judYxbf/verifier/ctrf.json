@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 2,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1781812419.8530893,
+            "stop": 1781812419.9420295
+        },
+        "tests": [
+            {
+                "name": "test_output.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0005000689989174134,
+                "start": 1781812419.9195764,
+                "stop": 1781812419.9206612,
+                "retries": 0,
+                "file_path": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_report_is_valid_json",
+                "status": "passed",
+                "duration": 0.0003609870000218507,
+                "start": 1781812419.9208484,
+                "stop": 1781812419.9216464,
+                "retries": 0,
+                "file_path": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007457300016540103,
+                "start": 1781812419.9218633,
+                "stop": 1781812419.9333389,
+                "retries": 0,
+                "file_path": "test_output.py",
+                "trace": "def test_total_requests():\n        \"\"\"Criterion 1: total_requests equals the number of log lines (6).\"\"\"\n        data = json.loads(REPORT.read_text())\n>       assert data[\"total_requests\"] == 6, (\n            f\"total_requests should be 6, got {data['total_requests']}\"\n        )\nE       AssertionError: total_requests should be 6, got 999\nE       assert 999 == 6\n\ntests/test_output.py:27: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_output.py::test_unique_ips",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006091620007282472,
+                "start": 1781812419.9336207,
+                "stop": 1781812419.936329,
+                "retries": 0,
+                "file_path": "test_output.py",
+                "trace": "def test_unique_ips():\n        \"\"\"Criterion 2: unique_ips equals the number of distinct client IPs (3).\"\"\"\n        data = json.loads(REPORT.read_text())\n>       assert data[\"unique_ips\"] == 3, (\n            f\"unique_ips should be 3, got {data['unique_ips']}\"\n        )\nE       AssertionError: unique_ips should be 3, got 1\nE       assert 1 == 3\n\ntests/test_output.py:35: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_output.py::test_top_path",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0012293089994273032,
+                "start": 1781812419.9366126,
+                "stop": 1781812419.9411602,
+                "retries": 0,
+                "file_path": "test_output.py",
+                "trace": "def test_top_path():\n        \"\"\"Criterion 3: top_path is the most requested path (/index.html with 3 hits).\"\"\"\n        data = json.loads(REPORT.read_text())\n>       assert data[\"top_path\"] == \"/index.html\", (\n            f\"top_path should be '/index.html', got {data['top_path']!r}\"\n        )\nE       AssertionError: top_path should be '/index.html', got '/wrong'\nE       assert '/wrong' == '/index.html'\nE         \nE         - /index.html\nE         + /wrong\n\ntests/test_output.py:43: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}
